@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akshita Gurjar | Portfolio</title>
+<link rel="stylesheet" href="akshita-portfolio.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top">Akshita Gurjar</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="name">
+    <div class="avatar" aria-hidden="true">AG</div>
+    <div>
+      <h1 id="name">Akshita Gurjar</h1>
+      <p class="muted">Third-year B.Tech student, Cybersecurity &amp; Digital Forensics,
+         VIT Bhopal University</p>
+      <div class="btns">
+        <a class="btn" href="https://github.com/akshita1113"
+           target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/akshita-gurjar-4a5057330"
+           target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn alt" href="#contact">Contact me</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I study cybersecurity and digital forensics at VIT Bhopal University.
+       I enjoy hands-on security work, cloud basics and building projects
+       with teammates at hackathons.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul class="chips">
+      <li>Cybersecurity</li>
+      <li>Digital Forensics</li>
+      <li>AWS Cloud</li>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+    </ul>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="card">
+      <h3>Cybersecurity Intern, Pinnacle Labs</h3>
+      <p class="muted">Internship focused on hands-on cybersecurity work.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>SafeRoute</h3>
+        <p class="muted">AI-powered road hazard reporting and mapping platform,
+           built for a community-service engineering project.</p>
+      </div>
+      <div class="card">
+        <h3>AWS Cloud Practitioner Lab File</h3>
+        <p class="muted">Lab work covering core AWS cloud services.</p>
+      </div>
+    </div>
+    <p style="margin-top:14px">More on
+      <a href="https://github.com/akshita1113" target="_blank" rel="noopener">GitHub</a>.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card links">
+      <a href="mailto:akshita.24bcy10409@vitbhopal.ac.in">akshita.24bcy10409@vitbhopal.ac.in</a>
+      <a href="https://github.com/akshita1113" target="_blank"
+         rel="noopener">github.com/akshita1113</a>
+      <a href="https://www.linkedin.com/in/akshita-gurjar-4a5057330" target="_blank"
+         rel="noopener">linkedin.com/in/akshita-gurjar-4a5057330</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; <span id="yr"></span> Akshita Gurjar</span>
+  <a href="#top">Back to top</a>
+</footer>
+
+<script>
+var root=document.documentElement,btn=document.getElementById('theme');
+function isDark() {
+  return root.dataset.theme ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function setLabel() { btn.textContent = isDark() ? 'Light' : 'Dark'; }
+btn.addEventListener('click', function () {
+  root.dataset.theme = isDark() ? 'light' : 'dark';
+  setLabel();
+});
+setLabel();
+var links = [].slice.call(document.querySelectorAll('nav a'));
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting) {
+      links.forEach(function (a) {
+        a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('section[id]').forEach(function (s) { io.observe(s); });
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
